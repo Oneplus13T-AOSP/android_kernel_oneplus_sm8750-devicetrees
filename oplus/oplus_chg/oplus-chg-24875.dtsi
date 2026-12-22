@@ -1674,6 +1674,10 @@
 	oplus,otg_scheme = <0>; /* 0:cid 1:ccdetect_gpio 2:switch */
 	oplus,bypass_vooc_support;
 	oplus,usb_aicl_enhance;
+	oplus,aicl_thr_table = <4200 4500 4500
+				4350 4500 4520
+				4500 4600 4620
+				5000 4600 4650>;
 	io-channels = <&pmk8550_vadc PMIH010X_ADC5_GEN4_AMUX4_GPIO12_100K_PU>,
 			<&pmk8550_vadc PMIH010X_ADC5_GEN4_AMUX_THM1_BAT_THERM_100K_PU>,
 			<&pmk8550_vadc PMIH010X_ADC5_GEN4_AMUX_THM4_USB_THERM_100K_PU>,
@@ -2071,6 +2075,7 @@
 		oplus_spec,vooc_bad_volt_suspend = <3450 3400 3350 3300>;
 		oplus_spec,vooc_bad_volt_check_head_mask = /bits/ 8 <0x3>; /* VOOC 2.0/VOOC3.0 */
 		oplus_spec,ap_control_allow;
+		oplus,vbus_adjust_new_method;
 
 		oplus_spec,external_gauge_support;
 		oplus_spec,voocphy_current_default = <73>;
