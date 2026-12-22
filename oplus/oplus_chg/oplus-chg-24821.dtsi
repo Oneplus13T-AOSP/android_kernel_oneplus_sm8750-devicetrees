@@ -736,6 +736,26 @@
 		};
 	};
 
+	oplus_chg_recovery: oplus,chg_recovery {
+		compatible = "oplus,charge-recovery";
+
+		chg_state_keep {
+			wired_disconnect_detection {
+				protocol_switch_table = <
+					CHG_PROTOCOL_UFCS  44  3  3
+					CHG_PROTOCOL_PPS    0  3  3
+					CHG_PROTOCOL_VOOC   0  0  0
+					CHG_PROTOCOL_PD     0  3  3
+					CHG_PROTOCOL_QC     0  3  3
+					CHG_PROTOCOL_BC12   0  3  3
+				>;
+			};
+
+			vooc_disconnect_detection {
+			};
+		};
+	};
+
 	oplus_monitor: oplus,monitor {
 		compatible = "oplus,monitor";
 		oplus,topic-update-interval = <60000>;
@@ -757,6 +777,7 @@
 		track,gauge_min_cell_temp = <30>;
 		track,gauge_max_cell_temp = <70>;
 		track,gauge_lifetime_support;
+		track,low_soc_monitor_ctrl;
 	};
 
 	oplus_virtual_cp: oplus,virtual_cp {
@@ -810,6 +831,7 @@
 						CHG_PROTOCOL_VOOC
 						CHG_PROTOCOL_PPS
 						CHG_PROTOCOL_PD>;
+		oplus,protocol_wait_list = <CHG_PROTOCOL_UFCS 1000>;
 	};
 
 	oplus_ufcs_charge: oplus,ufcs_charge {
@@ -1898,6 +1920,10 @@
 	oplus,otg_scheme = <0>; /* 0:cid 1:ccdetect_gpio 2:switch */
 	oplus,bypass_vooc_support;
 	oplus,usb_aicl_enhance;
+	oplus,aicl_thr_table = <4200 4500 4500
+				4350 4500 4520
+				4500 4600 4620
+				5000 4600 4650>;
 	io-channels = <&pmk8550_vadc PMIH010X_ADC5_GEN4_AMUX4_GPIO12_100K_PU>,
 			<&pmk8550_vadc PMIH010X_ADC5_GEN4_AMUX_THM1_BAT_THERM_100K_PU>,
 			<&pmk8550_vadc PMIH010X_ADC5_GEN4_AMUX_THM4_USB_THERM_100K_PU>,
@@ -2295,6 +2321,7 @@
 		oplus_spec,vooc_bad_volt_suspend = <3450 3400 3350 3300>;
 		oplus_spec,vooc_bad_volt_check_head_mask = /bits/ 8 <0x3>; /* VOOC 2.0/VOOC3.0 */
 		oplus_spec,ap_control_allow;
+		oplus,vbus_adjust_new_method;
 
 		oplus_spec,external_gauge_support;
 		oplus_spec,voocphy_current_default = <73>;
